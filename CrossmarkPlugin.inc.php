@@ -82,6 +82,31 @@ class CrossmarkPlugin extends GenericPlugin {
 			return new JSONMessage(true, $form->fetch($request));
 		}
 
+		if ($verb === 'saveUpdates') {
+			if (!$request->checkCSRF()) {
+				return new JSONMessage(false);
+			}
+
+			$submissionId  = (int) $request->getUserVar('submissionId');
+			$publicationId = (int) $request->getUserVar('publicationId');
+
+			$publication = Services::get('publication')->get($publicationId);
+			if (!$publication || (int) $publication->getData('submissionId') !== $submissionId) {
+				return new JSONMessage(false);
+			}
+
+			if (!Services::get('submission')->canEditPublication($submissionId, $request->getUser()->getId())) {
+				return new JSONMessage(false);
+			}
+
+			$updates = $this->decodeUpdates((string) $request->getUserVar('crossmarkUpdates'));
+			$publication->setData('crossmarkUpdates', $updates ? json_encode($updates, JSON_UNESCAPED_SLASHES) : null);
+			$publicationDao = DAORegistry::getDAO('PublicationDAO'); 
+			$publicationDao->updateObject($publication);
+
+			return new JSONMessage(true);
+		}
+
 		return parent::manage($args, $request);
 	}
 
@@ -131,12 +156,20 @@ class CrossmarkPlugin extends GenericPlugin {
 		$template    = $params[1];
 		if ($template !== 'workflow/workflow.tpl') return false;
 
-		$request = Application::get()->getRequest();
+		$request    = Application::get()->getRequest();
+		$dispatcher = Application::get()->getDispatcher();
+		$saveUrl    = $dispatcher->url($request, ROUTE_COMPONENT, null,
+			'grid.settings.plugins.SettingsPluginGridHandler', 'manage', null, [
+				'verb'     => 'saveUpdates',
+				'plugin'   => $this->getName(),
+				'category' => 'generic',
+			]
+		);
 		$i18n = json_encode([
 			'saving'  => __('common.saving'),
 			'saved'   => __('form.saved'),
 			'error'   => __('common.error'),
-			'baseUrl' => $request->getBaseUrl() . '/index.php/' . $request->getContext()->getPath(),
+			'saveUrl' => $saveUrl,
 		]);
 		$templateMgr->addJavaScript(
 			'crossmark-i18n',

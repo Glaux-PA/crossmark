@@ -72,16 +72,17 @@
 				return acc;
 			}, []);
 
-			const base   = i18n.baseUrl ?? window.location.origin;
-			const apiUrl = `${base}/api/v1/submissions/${submissionId}/publications/${publicationId}`;
-			const csrf   = window.pkp?.currentUser?.csrfToken ?? '';
+			const fd = new FormData();
+			fd.append('csrfToken',        window.pkp?.currentUser?.csrfToken ?? '');
+			fd.append('submissionId',     submissionId);
+			fd.append('publicationId',    publicationId);
+			fd.append('crossmarkUpdates', rowData.length ? JSON.stringify(rowData) : '');
 
 			try {
-				const r    = await fetch(apiUrl, {
-					method:      'PUT',
+				const r    = await fetch(i18n.saveUrl, {
+					method:      'POST',
 					credentials: 'same-origin',
-					headers:     { 'Content-Type': 'application/json', 'X-Csrf-Token': csrf },
-					body:        JSON.stringify({ crossmarkUpdates: rowData.length ? JSON.stringify(rowData) : '' }),
+					body:        fd,
 				});
 				const data = await r.json();
 				if (submitBtn) { submitBtn.disabled = false; }
