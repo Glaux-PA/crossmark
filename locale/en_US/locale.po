@@ -1,3 +1,8 @@
+# plugins/generic/crossmark/locale/en_US/locale.po
+#
+# Copyright (c) 2026 Glaux Publicaciones Académicas, S.L.
+# Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
@@ -32,6 +37,27 @@ msgstr "Invalid domain. Enter only the domain name, without http:// or any path.
 
 msgid "plugins.generic.crossmark.domain.description"
 msgstr "e.g. myjournal.example.org"
+
+msgid "plugins.generic.crossmark.policyPagePath"
+msgstr "Policy page path"
+
+msgid "plugins.generic.crossmark.policyPagePath.description"
+msgstr "Slug of the Static Pages page where the list of updated articles will appear (e.g. <code>retracted</code>). Leave empty to disable."
+
+msgid "plugins.generic.crossmark.retractionsList.heading"
+msgstr "Registered updates"
+
+msgid "plugins.generic.crossmark.retractionsList.colArticle"
+msgstr "Article"
+
+msgid "plugins.generic.crossmark.retractionsList.colType"
+msgstr "Type"
+
+msgid "plugins.generic.crossmark.retractionsList.colDate"
+msgstr "Date"
+
+msgid "plugins.generic.crossmark.retractionsList.empty"
+msgstr "No articles with registered updates."
 
 msgid "plugins.generic.crossmark.updates.noDoi"
 msgstr "No DOI assigned. Updates will not be deposited to Crossref until a DOI is set."

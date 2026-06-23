@@ -29,14 +29,14 @@ class CrossmarkSettingsForm extends Form {
 	public function initData() {
 		$context = Application::get()->getRequest()->getContext();
 		$contextId = $context ? $context->getId() : CONTEXT_SITE;
-		foreach (['policyDoi', 'domain'] as $field) {
+		foreach (['policyDoi', 'domain', 'policyPagePath'] as $field) {
 			$this->setData($field, $this->plugin->getSetting($contextId, $field));
 		}
 		parent::initData();
 	}
 
 	public function readInputData() {
-		$this->readUserVars(['policyDoi', 'domain']);
+		$this->readUserVars(['policyDoi', 'domain', 'policyPagePath']);
 		parent::readInputData();
 	}
 
@@ -49,7 +49,7 @@ class CrossmarkSettingsForm extends Form {
 	public function execute(...$functionArgs) {
 		$context = Application::get()->getRequest()->getContext();
 		$contextId = $context ? $context->getId() : CONTEXT_SITE;
-		foreach (['policyDoi', 'domain'] as $field) {
+		foreach (['policyDoi', 'domain', 'policyPagePath'] as $field) {
 			$this->plugin->updateSetting($contextId, $field, trim((string) $this->getData($field)), 'string');
 		}
 

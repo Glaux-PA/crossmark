@@ -1,0 +1,55 @@
+/**
+ * Copyright (c) 2026 Glaux Publicaciones Académicas, S.L.
+ * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+ */
+
+.crossmark_retractions {
+  margin-top: 2em;
+}
+
+.crossmark_retractions h2 {
+  margin-bottom: 1em;
+}
+
+.crossmark_retractions__scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 3px;
+}
+
+.crossmark_retractions__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .95em;
+}
+
+.crossmark_retractions__table th,
+.crossmark_retractions__table td {
+  padding: .55em .75em;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: top;
+}
+
+.crossmark_retractions__table th {
+  background: #f4f4f4;
+  font-weight: bold;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.crossmark_retractions__table td:nth-child(2),
+.crossmark_retractions__table td:nth-child(3) {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.crossmark_retractions__doi {
+  display: block;
+  font-size: .8em;
+  color: #888;
+  margin-top: .1em;
+}

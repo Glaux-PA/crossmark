@@ -26,6 +26,7 @@ class CrossmarkPlugin extends GenericPlugin {
 		if ($success && $this->getEnabled($mainContextId)) {
 			HookRegistry::register('TemplateManager::display', [$this, 'addCrossmarkAssets']);
 			HookRegistry::register('TemplateManager::display', [$this, 'addWorkflowAssets']);
+			HookRegistry::register('TemplateManager::display', [$this, 'addRetractionsList']);
 			HookRegistry::register('articlecrossrefxmlfilter::execute', [$this, 'addCrossmarkXml']);
 			HookRegistry::register('Schema::get::publication', [$this, 'addPublicationProperty']);
 			HookRegistry::register('Template::Workflow::Publication', [$this, 'addCrossmarkTab']);
@@ -242,6 +243,79 @@ class CrossmarkPlugin extends GenericPlugin {
 	}
 
 	public const NS_FUNDREF   = 'http://www.crossref.org/fundref.xsd';
+	public function addRetractionsList($hookName, $params) {
+		$templateMgr =& $params[0];
+
+		$request = Application::get()->getRequest();
+		$router  = $request->getRouter();
+		if (!($router instanceof PKPPageRouter)) return false;
+
+		$context = $request->getContext();
+		if (!$context) return false;
+
+		$policyPagePath = trim((string) $this->getSetting($context->getId(), 'policyPagePath'));
+		if ($policyPagePath === '') return false;
+
+		if ($router->getRequestedPage($request) !== $policyPagePath) return false;
+
+		$locale = $context->getPrimaryLocale();
+
+		$dao    = DAORegistry::getDAO('PublicationDAO');
+		$result = $dao->retrieve(
+			'SELECT s.submission_id,
+			        ps_upd.setting_value  AS updates,
+			        ps_doi.setting_value  AS doi,
+			        ps_ttl.setting_value  AS title
+			 FROM   publication_settings  ps_upd
+			 JOIN   publications          p    ON ps_upd.publication_id = p.publication_id
+			 JOIN   submissions           s    ON p.submission_id = s.submission_id
+			                                   AND s.current_publication_id = p.publication_id
+			 LEFT JOIN publication_settings ps_doi ON ps_doi.publication_id = p.publication_id
+			                                       AND ps_doi.setting_name = ?
+			                                       AND ps_doi.locale = ?
+			 LEFT JOIN publication_settings ps_ttl ON ps_ttl.publication_id = p.publication_id
+			                                       AND ps_ttl.setting_name = ?
+			                                       AND ps_ttl.locale = ?
+			 WHERE  ps_upd.setting_name = ?
+			 AND    ps_upd.locale = ?
+			 AND    ps_upd.setting_value NOT IN (?, ?, ?)
+			 AND    s.context_id = ?
+			 ORDER  BY ps_ttl.setting_value',
+			['pub-id::doi', '', 'title', $locale, 'crossmarkUpdates', '', '', 'null', '[]', $context->getId()]
+		);
+
+		$dispatcher = $request->getDispatcher();
+		$articles = [];
+		foreach ($result as $row) {
+			$row     = (array) $row;
+			$updates = json_decode($row['updates'], true);
+			if (is_array($updates) && !empty($updates)) {
+				$articles[] = [
+					'title'   => $row['title'] ?? '',
+					'doi'     => $row['doi']   ?? '',
+					'url'     => $dispatcher->url($request, ROUTE_PAGE, $context->getPath(), 'article', 'view', [$row['submission_id']]),
+					'updates' => $updates,
+				];
+			}
+		}
+
+		$templateMgr->assign([
+			'crossmarkArticles'    => $articles,
+			'crossmarkUpdateTypes' => self::UPDATE_TYPES,
+		]);
+
+		$templateMgr->addStyleSheet(
+			'crossmark-retractions',
+			$request->getBaseUrl() . '/' . $this->getPluginPath() . '/css/retractionsList.css',
+			['contexts' => 'frontend']
+		);
+
+		$listHtml = $templateMgr->fetch($this->getTemplateResource('retractionsList.tpl'));
+		$templateMgr->assign('content', $templateMgr->getTemplateVars('content') . $listHtml);
+
+		return false;
+	}
+
 	public const NS_ACCESS    = 'http://www.crossref.org/AccessIndicators.xsd';
 	public const NS_RELATIONS = 'http://www.crossref.org/relations.xsd';
 

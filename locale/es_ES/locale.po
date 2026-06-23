@@ -1,3 +1,8 @@
+# plugins/generic/crossmark/locale/es_ES/locale.po
+#
+# Copyright (c) 2026 Glaux Publicaciones Académicas, S.L.
+# Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
@@ -32,6 +37,27 @@ msgstr "El dominio no es válido. Introduce solo el nombre de dominio, sin http:
 
 msgid "plugins.generic.crossmark.domain.description"
 msgstr "P. ej. mirevista.ejemplo.es"
+
+msgid "plugins.generic.crossmark.policyPagePath"
+msgstr "Ruta de la página de política"
+
+msgid "plugins.generic.crossmark.policyPagePath.description"
+msgstr "Slug de la página de Static Pages donde aparecerá la lista de artículos con actualizaciones (p. ej. <code>retracted</code>). Déjalo vacío para desactivar esta función."
+
+msgid "plugins.generic.crossmark.retractionsList.heading"
+msgstr "Actualizaciones registradas"
+
+msgid "plugins.generic.crossmark.retractionsList.colArticle"
+msgstr "Artículo"
+
+msgid "plugins.generic.crossmark.retractionsList.colType"
+msgstr "Tipo"
+
+msgid "plugins.generic.crossmark.retractionsList.colDate"
+msgstr "Fecha"
+
+msgid "plugins.generic.crossmark.retractionsList.empty"
+msgstr "No hay artículos con actualizaciones registradas."
 
 msgid "plugins.generic.crossmark.updates.noDoi"
 msgstr "Este artículo no tiene DOI. Las actualizaciones no se depositarán en Crossref hasta que se asigne uno."

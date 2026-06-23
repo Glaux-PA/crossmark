@@ -8,42 +8,51 @@
  */
 
 (() => {
-	const data = window.crossmarkButton ?? {};
+  const data = window.crossmarkButton ?? {};
 
-	document.addEventListener('DOMContentLoaded', () => {
-		if (document.querySelector('.item.crossmark')) { return; }
+  document.addEventListener("DOMContentLoaded", () => {
+    if (document.querySelector(".item.crossmark")) {
+      return;
+    }
 
-		const anchor = document.querySelector('.item.doi')
-			?? document.querySelector('.entry_details')
-			?? document.querySelector('main');
-		if (!anchor) { return; }
+    const anchor =
+      document.querySelector(".item.doi") ??
+      document.querySelector(".entry_details") ??
+      document.querySelector("main");
+    if (!anchor) {
+      return;
+    }
 
-		anchor.insertAdjacentHTML('afterend', data.html ?? '');
+    anchor.insertAdjacentHTML("afterend", data.html ?? "");
 
-		const trigger = document.querySelector('.crossmark-trigger');
-		const dialog  = document.querySelector('.crossmark-dialog');
-		const frame   = dialog?.querySelector('iframe');
-		const close   = dialog?.querySelector('.crossmark-dialog-close');
+    const trigger = document.querySelector(".crossmark-trigger");
+    const dialog = document.querySelector(".crossmark-dialog");
+    const frame = dialog?.querySelector("iframe");
+    const close = dialog?.querySelector(".crossmark-dialog-close");
 
-		if (!trigger || !dialog || !frame) { return; }
+    if (!trigger || !dialog || !frame) {
+      return;
+    }
 
-		const closeDialog = () => {
-			dialog.close();
-			frame.src = '';
-			document.body.style.overflow = '';
-		};
+    const closeDialog = () => {
+      dialog.close();
+      frame.src = "";
+      document.body.style.overflow = "";
+    };
 
-		trigger.addEventListener('click', (e) => {
-			e.preventDefault();
-			frame.src = trigger.href;
-			dialog.showModal();
-			document.body.style.overflow = 'hidden';
-		});
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      frame.src = trigger.href;
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+    });
 
-		close?.addEventListener('click', closeDialog);
+    close?.addEventListener("click", closeDialog);
 
-		dialog.addEventListener('click', (e) => {
-			if (e.target === dialog) { closeDialog(); }
-		});
-	});
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) {
+        closeDialog();
+      }
+    });
+  });
 })();
