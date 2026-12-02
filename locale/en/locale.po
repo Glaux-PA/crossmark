@@ -1,0 +1,174 @@
+# plugins/generic/crossmark/locale/en/locale.po
+#
+# Copyright (c) 2026 Glaux Publicaciones Académicas, S.L.
+# Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "plugins.generic.crossmark.displayName"
+msgstr "Crossmark"
+
+msgid "plugins.generic.crossmark.description"
+msgstr "Adds the Crossref Crossmark button to article pages, records corrections, retractions and other updates, and adds the Crossmark block to the Crossref deposit XML."
+
+msgid "plugins.generic.crossmark.settings.description"
+msgstr "Crossmark requires a page on the journal website describing its policy on corrections, retractions and other updates, with its own DOI registered with Crossref. The Crossref plugin must be enabled: the Crossmark data is sent with the next deposit of each article."
+
+msgid "plugins.generic.crossmark.policyDoi"
+msgstr "Policy DOI"
+
+msgid "plugins.generic.crossmark.policyDoi.invalid"
+msgstr "Invalid policy DOI (format: 10.xxxx/suffix)."
+
+msgid "plugins.generic.crossmark.policyDoi.description"
+msgstr "DOI of the journal's Crossmark policy page, e.g. 10.1234/crossmark-policy. The button and the Crossmark deposit are only enabled when it is set."
+
+msgid "plugins.generic.crossmark.domain"
+msgstr "Domain"
+
+msgid "plugins.generic.crossmark.domain.invalid"
+msgstr "Invalid domain. Enter only the domain name, without http:// or any path."
+
+msgid "plugins.generic.crossmark.domain.description"
+msgstr "Domain where the journal publishes its articles, e.g. myjournal.example.org. Crossref uses it to recognise the publisher's own site in the Crossmark popup."
+
+msgid "plugins.generic.crossmark.policyPagePath"
+msgstr "Policy page path"
+
+msgid "plugins.generic.crossmark.policyPagePath.description"
+msgstr "Path of the page holding the Crossmark policy: a custom page (Website > Setup > Navigation) or a Static Pages page, e.g. <code>policy</code>. The list of registered updates is appended to it. Leave empty to disable."
+
+msgid "plugins.generic.crossmark.policyPagePath.invalid"
+msgstr "Invalid path. Use only letters, numbers, dots, hyphens and underscores."
+
+msgid "plugins.generic.crossmark.buttonPosition"
+msgstr "Button position"
+
+msgid "plugins.generic.crossmark.buttonPosition.description"
+msgstr "Where the Crossmark button is shown on the article page. If the theme has no title or DOI where expected, the button is shown in the main column."
+
+msgid "plugins.generic.crossmark.buttonPosition.invalid"
+msgstr "Select a valid button position."
+
+msgid "plugins.generic.crossmark.buttonPosition.title"
+msgstr "Below the title (recommended by Crossref)"
+
+msgid "plugins.generic.crossmark.buttonPosition.doi"
+msgstr "Next to the DOI"
+
+msgid "plugins.generic.crossmark.buttonPosition.sidebar"
+msgstr "Article sidebar"
+
+msgid "plugins.generic.crossmark.buttonPosition.main"
+msgstr "Article main column"
+
+msgid "plugins.generic.crossmark.button.alt"
+msgstr "Check for updates via Crossmark"
+
+msgid "plugins.generic.crossmark.retractionsList.heading"
+msgstr "Registered updates"
+
+msgid "plugins.generic.crossmark.retractionsList.colArticle"
+msgstr "Affected work"
+
+msgid "plugins.generic.crossmark.retractionsList.colType"
+msgstr "Update"
+
+msgid "plugins.generic.crossmark.retractionsList.colNotice"
+msgstr "Announced in"
+
+msgid "plugins.generic.crossmark.retractionsList.intro"
+msgstr "Works that have received a correction, retraction or other update after publication, and the notice in which the journal announced it."
+
+msgid "plugins.generic.crossmark.retractionsList.external"
+msgstr "Published outside this journal"
+
+msgid "plugins.generic.crossmark.retractionsList.empty"
+msgstr "No updates have been registered."
+
+msgid "plugins.generic.crossmark.updates.tabLabel"
+msgstr "Crossmark"
+
+msgid "plugins.generic.crossmark.updates.help"
+msgstr "Use this tab on a notice (correction, retraction, expression of concern...) to list the works it updates. The changes are sent to Crossref with the next deposit of this publication's DOI."
+
+msgid "plugins.generic.crossmark.updates.empty"
+msgstr "This publication does not update any other work."
+
+msgid "plugins.generic.crossmark.updates.noDoi"
+msgstr "This publication has no DOI. The updates will not be deposited with Crossref until one is assigned."
+
+msgid "plugins.generic.crossmark.api.warning"
+msgstr "Crossref holds updates deposited for this DOI that are not recorded in OJS. Import them before depositing again, or they will be replaced."
+
+msgid "plugins.generic.crossmark.api.thirdParty"
+msgstr "Crossref also shows these updates reported by third parties. They are not deposited by the journal and are not imported:"
+
+msgid "plugins.generic.crossmark.api.import"
+msgstr "Import from Crossref"
+
+msgid "plugins.generic.crossmark.updates.type"
+msgstr "Update type"
+
+msgid "plugins.generic.crossmark.updates.doi"
+msgstr "DOI being updated"
+
+msgid "plugins.generic.crossmark.updates.date"
+msgstr "Update date"
+
+msgid "plugins.generic.crossmark.updates.add"
+msgstr "Add update"
+
+msgid "plugins.generic.crossmark.updates.error.type"
+msgstr "Row {$row}: select a valid update type."
+
+msgid "plugins.generic.crossmark.updates.error.doi"
+msgstr "Row {$row}: enter a valid DOI (e.g. 10.xxxx/yyyy)."
+
+msgid "plugins.generic.crossmark.updates.error.date"
+msgstr "Row {$row}: enter a valid date (YYYY-MM-DD)."
+
+msgid "plugins.generic.crossmark.updates.type.addendum"
+msgstr "Addendum"
+
+msgid "plugins.generic.crossmark.updates.type.clarification"
+msgstr "Clarification"
+
+msgid "plugins.generic.crossmark.updates.type.correction"
+msgstr "Correction"
+
+msgid "plugins.generic.crossmark.updates.type.corrigendum"
+msgstr "Corrigendum"
+
+msgid "plugins.generic.crossmark.updates.type.erratum"
+msgstr "Erratum"
+
+msgid "plugins.generic.crossmark.updates.type.expression_of_concern"
+msgstr "Expression of concern"
+
+msgid "plugins.generic.crossmark.updates.type.new_edition"
+msgstr "New edition"
+
+msgid "plugins.generic.crossmark.updates.type.new_version"
+msgstr "New version"
+
+msgid "plugins.generic.crossmark.updates.type.partial_retraction"
+msgstr "Partial retraction"
+
+msgid "plugins.generic.crossmark.updates.type.removal"
+msgstr "Removal"
+
+msgid "plugins.generic.crossmark.updates.type.retraction"
+msgstr "Retraction"
+
+msgid "plugins.generic.crossmark.updates.type.withdrawal"
+msgstr "Withdrawal"
