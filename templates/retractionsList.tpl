@@ -8,31 +8,41 @@
  *}
 <section class="crossmark_retractions">
 	<h2>{translate key="plugins.generic.crossmark.retractionsList.heading"}</h2>
+	<p class="crossmark_retractions__intro">{translate key="plugins.generic.crossmark.retractionsList.intro"}</p>
 
-	{if $crossmarkArticles}
+	{if $crossmarkRows}
 		<div class="crossmark_retractions__scroll">
 			<table class="crossmark_retractions__table">
 				<thead>
 					<tr>
-						<th>{translate key="plugins.generic.crossmark.retractionsList.colArticle"}</th>
-						<th>{translate key="plugins.generic.crossmark.retractionsList.colType"}</th>
-						<th>{translate key="plugins.generic.crossmark.retractionsList.colDate"}</th>
+						<th scope="col">{translate key="plugins.generic.crossmark.retractionsList.colArticle"}</th>
+						<th scope="col">{translate key="plugins.generic.crossmark.retractionsList.colType"}</th>
+						<th scope="col">{translate key="plugins.generic.crossmark.retractionsList.colNotice"}</th>
 					</tr>
 				</thead>
 				<tbody>
-					{foreach from=$crossmarkArticles item=article}
-						{foreach from=$article.updates item=update}
-							<tr>
-								<td>
-									<a href="{$article.url|escape}">{$article.title|escape}</a>
-									{if $article.doi}
-										<span class="crossmark_retractions__doi">{$article.doi|escape}</span>
-									{/if}
-								</td>
-								<td>{translate key="plugins.generic.crossmark.updates.type.`$update.type`"}</td>
-								<td>{$update.date|escape}</td>
-							</tr>
-						{/foreach}
+					{foreach from=$crossmarkRows item=row}
+						<tr>
+							<td>
+								{if $row.target.title}
+									<a href="{$row.target.url|escape}">{$row.target.title|escape}</a>
+									<span class="crossmark_retractions__doi">DOI: {$row.target.doi|escape}</span>
+								{else}
+									<a href="{$row.target.url|escape}">DOI: {$row.target.doi|escape}</a>
+									<span class="crossmark_retractions__doi">{translate key="plugins.generic.crossmark.retractionsList.external"}</span>
+								{/if}
+							</td>
+							<td>
+								<strong>{translate key="plugins.generic.crossmark.updates.type.`$row.type`"}</strong>
+								<span class="crossmark_retractions__doi">{$row.date|date_format:$dateFormatShort}</span>
+							</td>
+							<td>
+								<a href="{$row.notice.url|escape}">{$row.notice.title|escape}</a>
+								{if $row.notice.doi}
+									<span class="crossmark_retractions__doi">DOI: {$row.notice.doi|escape}</span>
+								{/if}
+							</td>
+						</tr>
 					{/foreach}
 				</tbody>
 			</table>

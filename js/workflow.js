@@ -27,6 +27,20 @@
     const tplHtml = tplTr?.outerHTML ?? null;
     let nextIdx = rows?.querySelectorAll("tr.crossmark-update-row").length ?? 0;
 
+    const syncEmptyRow = () => {
+      const empty = rows?.querySelector("tr.crossmark-empty-row");
+      if (empty) {
+        empty.hidden = !!rows.querySelector("tr.crossmark-update-row");
+      }
+    };
+
+    const typeLabel = (cu) =>
+      form
+        .querySelector(`select option[value="${cu.type}"]`)
+        ?.textContent.trim() ||
+      cu.label ||
+      cu.type;
+
     if (addBtn && tplHtml && rows) {
       addBtn.addEventListener("click", () => {
         const html = tplHtml.replace(/__IDX__/g, String(nextIdx++));
@@ -35,6 +49,7 @@
         const tr = wrap.querySelector("tr.crossmark-update-row");
         if (tr) {
           rows.appendChild(tr);
+          syncEmptyRow();
         }
       });
     }
@@ -42,6 +57,7 @@
     form.addEventListener("click", (e) => {
       if (e.target?.classList?.contains("crossmark-remove-row")) {
         e.target.closest("tr.crossmark-update-row")?.remove();
+        syncEmptyRow();
       }
     });
 
@@ -68,8 +84,21 @@
       }
     };
 
-    // Uses the REST API directly because the component router $$$call$$$ URLs
-    // are unreliable on some Apache configurations.
+    const errorList = document.getElementById("crossmarkErrors");
+    const showErrors = (messages) => {
+      if (!errorList) {
+        return;
+      }
+      errorList.replaceChildren(
+        ...messages.map((message) => {
+          const li = document.createElement("li");
+          li.textContent = message;
+          return li;
+        }),
+      );
+      errorList.hidden = !messages.length;
+    };
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (submitBtn) {
@@ -115,10 +144,12 @@
         if (submitBtn) {
           submitBtn.disabled = false;
         }
-        if (data && !data.error) {
+        if (data && data.status) {
+          showErrors([]);
           showStatus(false, true, i18n.saved ?? "");
           setTimeout(hideStatus, 4000);
         } else {
+          showErrors(Array.isArray(data?.content) ? data.content : []);
           showStatus(false, false, i18n.error ?? "");
         }
       } catch {
@@ -144,16 +175,90 @@
       ojsUpdates = JSON.parse(apiData.getAttribute("data-updates") || "[]");
     } catch {}
 
+    const toDate = (cu) => {
+      const dp = cu.updated?.["date-parts"]?.[0] ?? [];
+      if (!dp[0]) {
+        return "";
+      }
+      const m = String(dp[1] ?? 1).padStart(2, "0");
+      const d = String(dp[2] ?? 1).padStart(2, "0");
+      return `${dp[0]}-${m}-${d}`;
+    };
+
+    const formatDate = (iso) => {
+      const format = i18n.dateFormatShort;
+      if (!iso || !format) {
+        return iso;
+      }
+      const [y, m, d] = iso.split("-").map(Number);
+      const date = new Date(y, m - 1, d);
+      const month = (style) =>
+        date.toLocaleDateString(document.documentElement.lang || undefined, {
+          month: style,
+        });
+      const parts = {
+        Y: String(y),
+        y: String(y).slice(-2),
+        m: String(m).padStart(2, "0"),
+        n: String(m),
+        d: String(d).padStart(2, "0"),
+        j: String(d),
+        F: month("long"),
+        M: month("short"),
+      };
+      return format.replace(/[YymndjFM]/g, (code) => parts[code]);
+    };
+
+    const fillList = (id, items) => {
+      const list = document.getElementById(id);
+      if (!list) {
+        return;
+      }
+      list.replaceChildren(
+        ...items.map((cu) => {
+          const li = document.createElement("li");
+          li.textContent = [
+            typeLabel(cu),
+            cu.DOI,
+            formatDate(toDate(cu)),
+            cu.source === "publisher" ? "" : `(${cu.source})`,
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          return li;
+        }),
+      );
+    };
+
     fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`)
       .then((r) => r.json())
       .then((data) => {
-        const crList = data?.message?.["update-to"] ?? [];
+        const crList = (data?.message?.["update-to"] ?? []).map((cu) => ({
+          ...cu,
+          source: cu.source || "publisher",
+        }));
         const missing = crList.filter(
-          (cu) => !ojsUpdates.some((ou) => ou.doi === cu.DOI),
+          (cu) =>
+            cu.source === "publisher" &&
+            !ojsUpdates.some(
+              (ou) =>
+                ou.type === cu.type &&
+                (ou.doi || "").toLowerCase() === (cu.DOI || "").toLowerCase(),
+            ),
         );
+        const thirdParty = crList.filter((cu) => cu.source !== "publisher");
+
+        if (thirdParty.length) {
+          fillList("crossmarkCrThirdPartyList", thirdParty);
+          const box = document.getElementById("crossmarkCrThirdParty");
+          if (box) {
+            box.hidden = false;
+          }
+        }
         if (!missing.length) {
           return;
         }
+        fillList("crossmarkCrMissingList", missing);
         const warn = document.getElementById("crossmarkCrWarning");
         if (warn) {
           warn.hidden = false;
@@ -196,14 +301,10 @@
             inputs[0].value = cu.DOI ?? "";
           }
           if (inputs[1]) {
-            const dp = cu.updated?.["date-parts"]?.[0] ?? [];
-            if (dp[0]) {
-              const m = String(dp[1] ?? 1).padStart(2, "0");
-              const d = String(dp[2] ?? 1).padStart(2, "0");
-              inputs[1].value = `${dp[0]}-${m}-${d}`;
-            }
+            inputs[1].value = toDate(cu);
           }
           rows.appendChild(tr);
+          syncEmptyRow();
         });
 
         warn.hidden = true;

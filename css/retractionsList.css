@@ -8,7 +8,11 @@
 }
 
 .crossmark_retractions h2 {
-  margin-bottom: 1em;
+  margin-bottom: .5em;
+}
+
+.crossmark_retractions__intro {
+  margin: 0 0 1em;
 }
 
 .crossmark_retractions__scroll {
@@ -34,6 +38,7 @@
 
 .crossmark_retractions__table th {
   background: #f4f4f4;
+  color: #333;
   font-weight: bold;
   white-space: nowrap;
   position: sticky;
@@ -41,8 +46,7 @@
   z-index: 1;
 }
 
-.crossmark_retractions__table td:nth-child(2),
-.crossmark_retractions__table td:nth-child(3) {
+.crossmark_retractions__table td:nth-child(2) {
   white-space: nowrap;
   width: 1%;
 }
@@ -50,6 +54,7 @@
 .crossmark_retractions__doi {
   display: block;
   font-size: .8em;
-  color: #888;
+  color: #666;
   margin-top: .1em;
+  word-break: break-all;
 }

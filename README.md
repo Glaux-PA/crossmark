@@ -1,62 +1,65 @@
-# Crossmark Plugin for OJS 3.3
+# crossmark
+#### Crossmark Plugin for OJS
 
-Adds the Crossmark button to article pages and manages the `<crossmark>` block in Crossref deposit XML.
+Crossmark is a Crossref service that tells readers whether an article is still current or has been corrected, retracted or otherwise updated since it was published. Readers click the Crossmark button on the article page and Crossref shows them the current status of the article.
 
----
+* [Crossmark](https://www.crossref.org/services/crossmark/)
+* [Participating in Crossmark](https://www.crossref.org/documentation/crossmark/participating-in-crossmark/)
+
+
+## Features:
+* Crossmark button on the article page, using the official Crossref widget.
+* **Crossmark** tab in the editorial workflow to record which works a notice (correction, retraction, expression of concern...) updates.
+* Crossmark data in the Crossref DOI deposit.
+* Warning when Crossref holds updates for the DOI that are not in OJS, with an option to import them.
+* Public list of updates on the journal's policy page (optional).
 
 ## Before you start
-
-Crossref requires the journal to have a policy page published on its website explaining how it handles corrections, retractions and withdrawals. That page must have its own DOI registered with Crossref. If it does not exist yet, create it, publish it and register it with Crossref before activating the plugin. The DOI assigned to it is what you enter in the plugin settings as the Policy DOI.
-
-More information: crossref.org/documentation/crossmark/participating-in-crossmark/
-
-The **Crossref Export/Registration** plugin must be installed and configured.
-
----
+* The journal needs a page with its policy on corrections and retractions, with its own DOI registered with Crossref: the **Policy DOI**.
+* The Crossref plugin must be enabled and configured.
 
 ## Installation
+1. Download the `.tar.gz` for your OJS version from the [releases](https://github.com/Glaux-PA/crossmark/releases) page.
+2. Upload it in *Settings > Website > Plugins > Upload a New Plugin*.
+3. Enable it in *Generic Plugins*.
 
-1. Place the `crossmark` folder inside `plugins/generic/` on your OJS server.
-2. Go to **Website &gt; Plugins &gt; Installed Plugins &gt; Generic Plugins** and enable **Crossmark**.
+To upgrade, use **Upgrade Plugin** in the same list. Your data is kept.
 
----
+| OJS | Branch | Release |
+|---|---|---|
+| 3.5 | `stable-3_5_0` | 2.0.0.0 |
+| 3.4 | `stable-3_4_0` | 1.2.0.0 |
+| 3.3 | `stable-3_3_0` | 1.1.0.0 |
 
-## Setup
+## Settings
+In *Generic Plugins > Crossmark > Settings*:
+* **Policy DOI**: required. Without it, the plugin does nothing.
+* **Button position**: below the title (recommended by Crossref), next to the DOI, in the sidebar or in the main column.
+* **Domain**: the domain of the journal website, e.g. `journal.example.org`.
+* **Policy page path**: if set, the list of updates is added to the end of that page.
 
-Enable the plugin under **Website**, **Plugins**, **Installed Plugins, Generic Plugins** and open its **Settings**.
+## Usage
+1. Publish the correction, retraction, etc. as a submission of its own: the **notice**.
+2. In the notice, go to **Publication > Crossmark**.
+3. Press **Add update** for each affected work: type, DOI and date.
+4. Press **Save**.
+5. Deposit the notice's DOI as usual. The Crossmark button of the affected works will show the update.
 
-![Settings form](img/settings.png)
+The tab is shown to journal managers and to the editors assigned to the submission.
 
-- **Policy DOI** - the DOI Crossref assigns to the journal's Crossmark policy document.
-- **Domain** - the journal domain as registered in Crossref (e.g. `myjournal.example.org`).
+![Crossmark button in the article page](img/button.png)
 
----
+The plugin does not add the button to PDF files. Add it when typesetting, linked to `https://crossmark.crossref.org/dialog/?doi=<DOI>&domain=pdf`.
 
-## Crossmark button
+## Development (OJS 3.5)
+The tab is a Vue component in `resources/js`. To build it:
 
-Once active and the policy DOI is set, the button appears automatically on all articles that have a DOI assigned.
+```bash
+npm install
+npm run build
+```
 
-![Crossmark button on article page](img/button.png)
-
----
-
-## Recording corrections and retractions
-
-In the editorial workflow for any article, go to the **Publication** tab and then **Crossmark**. Add one row for each previously published article that this publication affects.
-
-![Crossmark tab with updates](img/tab.png)
-
-Changes are deposited to Crossref on the next submission through the Crossref Export plugin, not automatically.
-
-If the journal already had Crossmark data registered in Crossref for an article before installing the plugin, a warning will appear when opening the tab with an option to import that data before saving.
-
----
-
-## Compatibility
-
-OJS 3.3.x.
-
----
+The built files are included, so this is not needed to install the plugin.
 
 ## Author
 
@@ -65,9 +68,7 @@ OJS 3.3.x.
 Developed by [Glaux Publicaciones Académicas, S.L.](https://glaux.es)  
 Contact: info@glaux.es
 
----
-
 ## License
 
 Copyright (c) 2026 Glaux Publicaciones Académicas, S.L.  
-Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+This plugin is distributed under the GNU GPL v3. For full terms see the file [LICENSE](LICENSE).
