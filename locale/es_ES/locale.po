@@ -18,7 +18,10 @@ msgid "plugins.generic.crossmark.displayName"
 msgstr "Crossmark"
 
 msgid "plugins.generic.crossmark.description"
-msgstr "Añade el botón Crossmark en la página del artículo e inserta el bloque Crossmark en el XML de depósito a Crossref."
+msgstr "Añade el botón Crossmark de Crossref en la página del artículo, permite registrar correcciones, retractaciones y otras actualizaciones, e incluye el bloque Crossmark en el XML de depósito a Crossref."
+
+msgid "plugins.generic.crossmark.settings.description"
+msgstr "Crossmark exige una página en la web de la revista que explique su política de correcciones, retractaciones y otras actualizaciones, con su propio DOI registrado en Crossref. El plugin de Crossref debe estar activo: los datos de Crossmark se envían con el siguiente depósito de cada artículo."
 
 msgid "plugins.generic.crossmark.policyDoi"
 msgstr "DOI de la política"
@@ -27,7 +30,7 @@ msgid "plugins.generic.crossmark.policyDoi.invalid"
 msgstr "El DOI de la política no es válido (formato: 10.xxxx/sufijo)."
 
 msgid "plugins.generic.crossmark.policyDoi.description"
-msgstr "P. ej. 10.1234/crossmark-policy"
+msgstr "DOI de la página de política Crossmark de la revista, p. ej. 10.1234/crossmark-policy. El botón y el depósito de Crossmark solo se activan si está rellenado."
 
 msgid "plugins.generic.crossmark.domain"
 msgstr "Dominio"
@@ -36,40 +39,82 @@ msgid "plugins.generic.crossmark.domain.invalid"
 msgstr "El dominio no es válido. Introduce solo el nombre de dominio, sin http:// ni rutas."
 
 msgid "plugins.generic.crossmark.domain.description"
-msgstr "P. ej. mirevista.ejemplo.es"
+msgstr "Dominio donde la revista publica sus artículos, p. ej. mirevista.ejemplo.es. Crossref lo usa para reconocer la web del editor en la ventana de Crossmark."
 
 msgid "plugins.generic.crossmark.policyPagePath"
 msgstr "Ruta de la página de política"
 
 msgid "plugins.generic.crossmark.policyPagePath.description"
-msgstr "Slug de la página de Static Pages donde aparecerá la lista de artículos con actualizaciones (p. ej. <code>retracted</code>). Déjalo vacío para desactivar esta función."
+msgstr "Ruta de la página que contiene la política Crossmark: una página personalizada (Sitio web > Configuración > Navegación) o de Static Pages, p. ej. <code>politica</code>. Se le añade la lista de actualizaciones registradas. Déjalo vacío para desactivarlo."
+
+msgid "plugins.generic.crossmark.policyPagePath.invalid"
+msgstr "La ruta no es válida. Usa solo letras, números, puntos, guiones y guiones bajos."
+
+msgid "plugins.generic.crossmark.buttonPosition"
+msgstr "Ubicación del botón"
+
+msgid "plugins.generic.crossmark.buttonPosition.description"
+msgstr "Dónde se muestra el botón Crossmark en la página del artículo. Si el tema no tiene el título o el DOI donde se espera, el botón aparece en la columna principal."
+
+msgid "plugins.generic.crossmark.buttonPosition.invalid"
+msgstr "Selecciona una ubicación válida para el botón."
+
+msgid "plugins.generic.crossmark.buttonPosition.title"
+msgstr "Bajo el título (recomendado por Crossref)"
+
+msgid "plugins.generic.crossmark.buttonPosition.doi"
+msgstr "Junto al DOI"
+
+msgid "plugins.generic.crossmark.buttonPosition.sidebar"
+msgstr "Barra lateral del artículo"
+
+msgid "plugins.generic.crossmark.buttonPosition.main"
+msgstr "Columna principal del artículo"
+
+msgid "plugins.generic.crossmark.button.alt"
+msgstr "Comprobar actualizaciones con Crossmark"
 
 msgid "plugins.generic.crossmark.retractionsList.heading"
 msgstr "Actualizaciones registradas"
 
 msgid "plugins.generic.crossmark.retractionsList.colArticle"
-msgstr "Artículo"
+msgstr "Artículo afectado"
 
 msgid "plugins.generic.crossmark.retractionsList.colType"
-msgstr "Tipo"
+msgstr "Actualización"
 
-msgid "plugins.generic.crossmark.retractionsList.colDate"
-msgstr "Fecha"
+msgid "plugins.generic.crossmark.retractionsList.colNotice"
+msgstr "Comunicada en"
+
+msgid "plugins.generic.crossmark.retractionsList.intro"
+msgstr "Artículos que, después de publicados, han recibido una corrección, retractación u otra actualización, y el aviso en el que la revista lo comunica."
+
+msgid "plugins.generic.crossmark.retractionsList.external"
+msgstr "Publicado fuera de esta revista"
 
 msgid "plugins.generic.crossmark.retractionsList.empty"
-msgstr "No hay artículos con actualizaciones registradas."
-
-msgid "plugins.generic.crossmark.updates.noDoi"
-msgstr "Este artículo no tiene DOI. Las actualizaciones no se depositarán en Crossref hasta que se asigne uno."
-
-msgid "plugins.generic.crossmark.api.warning"
-msgstr "Crossref tiene actualizaciones para este artículo que no están en OJS. Impórtalas antes de redepositar."
-
-msgid "plugins.generic.crossmark.api.import"
-msgstr "Importar desde Crossref"
+msgstr "No hay actualizaciones registradas."
 
 msgid "plugins.generic.crossmark.updates.tabLabel"
 msgstr "Crossmark"
+
+msgid "plugins.generic.crossmark.updates.help"
+msgstr "Usa esta pestaña en un aviso (corrección, retractación, expresión de preocupación...) para indicar las obras que actualiza. Los cambios se envían a Crossref con el siguiente depósito del DOI de esta publicación."
+
+msgid "plugins.generic.crossmark.updates.empty"
+msgstr "Esta publicación no actualiza ninguna otra obra."
+
+msgid "plugins.generic.crossmark.updates.noDoi"
+msgstr "Esta publicación no tiene DOI. Las actualizaciones no se depositarán en Crossref hasta que se le asigne uno."
+
+msgid "plugins.generic.crossmark.api.warning"
+msgstr "Crossref tiene actualizaciones depositadas para este DOI que no están en OJS. Impórtalas antes de volver a depositar, o se sustituirán."
+
+msgid "plugins.generic.crossmark.api.thirdParty"
+msgstr "Crossref muestra además estas actualizaciones comunicadas por terceros. No las ha depositado la revista y no se importan:"
+
+msgid "plugins.generic.crossmark.api.import"
+msgstr "Importar desde Crossref"
 
 msgid "plugins.generic.crossmark.updates.type"
 msgstr "Tipo de actualización"
@@ -108,7 +153,7 @@ msgid "plugins.generic.crossmark.updates.type.erratum"
 msgstr "Erratum"
 
 msgid "plugins.generic.crossmark.updates.type.expression_of_concern"
-msgstr "Manifestación de preocupación"
+msgstr "Expresión de preocupación"
 
 msgid "plugins.generic.crossmark.updates.type.new_edition"
 msgstr "Nueva edición"
