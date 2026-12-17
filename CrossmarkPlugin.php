@@ -50,6 +50,8 @@ class CrossmarkPlugin extends GenericPlugin
 
         Hook::add('Schema::get::publication', $this->addPublicationProperty(...));
         Hook::add('articlecrossrefxmlfilter::execute', $this->addCrossmarkXml(...));
+        Hook::add('Publication::validate', $this->validatePublication(...));
+        Hook::add('Publication::edit', $this->markDoiStale(...));
 
         if ($this->getEnabled($mainContextId)) {
             Hook::add('TemplateManager::display', $this->onTemplateDisplay(...));
@@ -139,6 +141,38 @@ class CrossmarkPlugin extends GenericPlugin
                 ],
             ],
         ];
+        return Hook::CONTINUE;
+    }
+
+    public function validatePublication(string $hookName, array $params): bool
+    {
+        $errors = &$params[0];
+        $props = $params[2];
+        if (array_key_exists('crossmarkUpdates', $props)) {
+            $messages = CrossmarkUpdates::errorMessages($props['crossmarkUpdates']);
+            if ($messages) {
+                $errors['crossmarkUpdates'] = $messages;
+            }
+        }
+        return Hook::CONTINUE;
+    }
+
+    public function markDoiStale(string $hookName, array $params): bool
+    {
+        $newPublication = $params[0];
+        $publication = $params[1];
+        $props = $params[2];
+        if (!array_key_exists('crossmarkUpdates', $props)
+            || $newPublication->getData('status') !== Submission::STATUS_PUBLISHED
+            || !$newPublication->getData('doiId')
+            || CrossmarkUpdates::normalise($props['crossmarkUpdates']) === CrossmarkUpdates::normalise($publication->getData('crossmarkUpdates'))) {
+            return Hook::CONTINUE;
+        }
+
+        $submission = Repo::submission()->get($newPublication->getData('submissionId'));
+        if ($submission?->getData('currentPublicationId') === $newPublication->getId()) {
+            Repo::doi()->markStale([$newPublication->getData('doiId')]);
+        }
         return Hook::CONTINUE;
     }
 

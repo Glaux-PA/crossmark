@@ -99,16 +99,8 @@ class CrossmarkController extends PKPBaseController
             return response()->json(['updates' => $messages], Response::HTTP_BAD_REQUEST);
         }
 
-        $previous = CrossmarkUpdates::normalise($publication->getData('crossmarkUpdates'));
         Repo::publication()->edit($publication, ['crossmarkUpdates' => $rows ?: null]);
         $publication = Repo::publication()->get($publication->getId());
-
-        if ($previous !== $rows
-            && $publication->getData('status') === Submission::STATUS_PUBLISHED
-            && $publication->getData('doiId')
-            && $submission->getData('currentPublicationId') === $publication->getId()) {
-            Repo::doi()->markStale([$publication->getData('doiId')]);
-        }
 
         return response()->json($this->summarise($submission, $publication), Response::HTTP_OK);
     }
