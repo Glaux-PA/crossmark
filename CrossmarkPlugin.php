@@ -39,7 +39,7 @@ class CrossmarkPlugin extends GenericPlugin
     public const POSITION_SIDEBAR = 'sidebar';
     public const POSITION_MAIN = 'main';
     public const POSITIONS = [self::POSITION_TITLE, self::POSITION_DOI, self::POSITION_SIDEBAR, self::POSITION_MAIN];
-    public const DEFAULT_POSITION = self::POSITION_DOI;
+    public const DEFAULT_POSITION = self::POSITION_TITLE;
 
     public function register($category, $path, $mainContextId = null)
     {
