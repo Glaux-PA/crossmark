@@ -303,7 +303,8 @@ class CrossmarkPlugin extends GenericPlugin
         $output = &$params[2];
 
         $context = Application::get()->getRequest()->getContext();
-        if (!$context || !$this->getDisplayedDoi($smarty, $context->getId())) {
+        $doi = $context ? $this->getDisplayedDoi($smarty, $context->getId()) : null;
+        if (!$doi) {
             return Hook::CONTINUE;
         }
 
@@ -314,6 +315,7 @@ class CrossmarkPlugin extends GenericPlugin
         }
 
         $smarty->assign([
+            'crossmarkDoi' => $doi,
             'crossmarkLogoUrl' => self::LOGO_URL,
             'crossmarkPosition' => $position,
         ]);
