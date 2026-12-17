@@ -37,6 +37,7 @@ En *Módulos genéricos > Crossmark > Ajustes*:
 * **Ubicación del botón**: bajo el título (la que recomienda Crossref), junto al DOI, en la barra lateral o en la columna principal.
 * **Dominio**: dominio de la web de la revista, p. ej. `revista.ejemplo.es`.
 * **Ruta de la página de política**: si se indica, la lista de actualizaciones se añade al final de esa página.
+* **Volver a depositar**: los DOI ya registrados no llevan los datos de Crossmark hasta que se vuelven a depositar. Hazlo al activar el plugin y siempre que cambies el DOI de la política o el dominio. En OJS 3.4 y 3.5, una casilla los marca como pendientes de actualizar.
 
 ## Uso
 1. Publica la corrección, retractación, etc. como un envío propio: el **aviso**.
@@ -45,7 +46,7 @@ En *Módulos genéricos > Crossmark > Ajustes*:
 4. Pulsa **Guardar**.
 5. Deposita el DOI del aviso como siempre. El botón Crossmark de las obras afectadas mostrará la actualización.
 
-La pestaña la ven los gestores y los editores asignados al envío.
+La pestaña la ven los gestores y los editores asignados al envío. Funciona también en avisos ya publicados; en OJS 3.4 y 3.5, al cambiar sus actualizaciones el DOI pasa a pendiente de actualizar.
 
 ![Botón Crossmark en la página del artículo](img/button.png)
 
