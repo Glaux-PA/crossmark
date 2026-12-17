@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\DB;
 use PKP\doi\Doi;
 use PKP\form\Form;
 use PKP\form\validation\FormValidatorCSRF;
+use PKP\form\validation\FormValidatorCustom;
 use PKP\form\validation\FormValidatorInSet;
 use PKP\form\validation\FormValidatorPost;
 use PKP\form\validation\FormValidatorRegExp;
@@ -38,6 +39,7 @@ class CrossmarkSettingsForm extends Form
         $this->addCheck(new FormValidatorRegExp($this, 'domain', 'optional', 'plugins.generic.crossmark.domain.invalid', '/^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)+$/'));
         $this->addCheck(new FormValidatorRegExp($this, 'policyPagePath', 'optional', 'plugins.generic.crossmark.policyPagePath.invalid', '/^[a-zA-Z0-9._-]+$/'));
         $this->addCheck(new FormValidatorInSet($this, 'buttonPosition', 'required', 'plugins.generic.crossmark.buttonPosition.invalid', CrossmarkPlugin::POSITIONS));
+        $this->addCheck(new FormValidatorCustom($this, 'markStale', 'optional', 'plugins.generic.crossmark.redeposit.noPolicyDoi', fn () => $this->getData('policyDoi') !== ''));
         $this->addCheck(new FormValidatorPost($this));
         $this->addCheck(new FormValidatorCSRF($this));
     }
