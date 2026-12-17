@@ -230,13 +230,15 @@ class CrossmarkPlugin extends GenericPlugin {
 		$output =& $params[2];
 
 		$context = Application::get()->getRequest()->getContext();
-		if (!$context || !$this->getDisplayedDoi($smarty, $context->getId())) return false;
+		$doi = $context ? $this->getDisplayedDoi($smarty, $context->getId()) : null;
+		if (!$doi) return false;
 
 		$position = $this->getButtonPosition($context->getId());
 		$hookForPosition = $position === self::POSITION_SIDEBAR ? 'Templates::Article::Details' : 'Templates::Article::Main';
 		if ($hookName !== $hookForPosition) return false;
 
 		$smarty->assign([
+			'crossmarkDoi'      => $doi,
 			'crossmarkLogoUrl'  => self::LOGO_URL,
 			'crossmarkPosition' => $position,
 		]);
