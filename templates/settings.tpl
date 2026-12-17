@@ -37,6 +37,10 @@
 	{fbvElement type="text" id="policyPagePath" value=$policyPagePath size=$fbvStyles.size.MEDIUM}
 	{/fbvFormSection}
 
+	{fbvFormSection label="plugins.generic.crossmark.redeposit" description="plugins.generic.crossmark.redeposit.description"}
+	<p>{translate key="plugins.generic.crossmark.redeposit.manual"}</p>
+	{/fbvFormSection}
+
 	{/fbvFormArea}
 
 	{fbvFormButtons submitText="common.save"}

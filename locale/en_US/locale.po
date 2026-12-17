@@ -71,6 +71,15 @@ msgstr "Article sidebar"
 msgid "plugins.generic.crossmark.buttonPosition.main"
 msgstr "Article main column"
 
+msgid "plugins.generic.crossmark.redeposit"
+msgstr "Redeposit"
+
+msgid "plugins.generic.crossmark.redeposit.description"
+msgstr "DOIs that are already registered only carry the Crossmark data once they are deposited again. Do it after enabling the plugin and whenever you change the policy DOI or the domain."
+
+msgid "plugins.generic.crossmark.redeposit.manual"
+msgstr "To do so, select the articles in Tools > Import/Export Data > CrossRef XML Export Plugin and deposit them again."
+
 msgid "plugins.generic.crossmark.button.alt"
 msgstr "Check for updates via Crossmark"
 

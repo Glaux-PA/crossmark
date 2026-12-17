@@ -71,6 +71,15 @@ msgstr "Barra lateral del artículo"
 msgid "plugins.generic.crossmark.buttonPosition.main"
 msgstr "Columna principal del artículo"
 
+msgid "plugins.generic.crossmark.redeposit"
+msgstr "Volver a depositar"
+
+msgid "plugins.generic.crossmark.redeposit.description"
+msgstr "Los DOI ya registrados no llevan los datos de Crossmark hasta que se vuelven a depositar. Hazlo al activar el plugin y siempre que cambies el DOI de la política o el dominio."
+
+msgid "plugins.generic.crossmark.redeposit.manual"
+msgstr "Para ello, selecciona los artículos en Herramientas > Importar/exportar información > Módulo de exportación CrossRef XML y vuelve a depositarlos."
+
 msgid "plugins.generic.crossmark.button.alt"
 msgstr "Comprobar actualizaciones con Crossmark"
 
