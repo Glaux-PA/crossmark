@@ -12,9 +12,13 @@
 namespace APP\plugins\generic\crossmark;
 
 use APP\core\Application;
+use APP\facades\Repo;
 use APP\notification\NotificationManager;
 use APP\plugins\generic\crossmark\classes\CrossmarkUpdates;
+use APP\submission\Submission;
 use APP\template\TemplateManager;
+use Illuminate\Support\Facades\DB;
+use PKP\doi\Doi;
 use PKP\form\Form;
 use PKP\form\validation\FormValidatorCSRF;
 use PKP\form\validation\FormValidatorInSet;
@@ -49,7 +53,7 @@ class CrossmarkSettingsForm extends Form
 
     public function readInputData()
     {
-        $this->readUserVars(self::FIELDS);
+        $this->readUserVars(array_merge(self::FIELDS, ['markStale']));
         $this->setData('policyDoi', CrossmarkUpdates::cleanDoi((string) $this->getData('policyDoi')));
         foreach (['domain', 'policyPagePath', 'buttonPosition'] as $field) {
             $this->setData($field, trim((string) $this->getData($field)));
@@ -76,15 +80,35 @@ class CrossmarkSettingsForm extends Form
             $this->plugin->updateSetting($this->contextId, $field, (string) $this->getData($field), 'string');
         }
 
+        $contents = __('common.changesSaved');
+        if ($this->getData('markStale')) {
+            $doiIds = $this->getRegisteredArticleDoiIds();
+            Repo::doi()->markStale($doiIds);
+            $contents .= ' ' . __('plugins.generic.crossmark.redeposit.marked', ['count' => count($doiIds)]);
+        }
+
         $user = Application::get()->getRequest()->getUser();
         if ($user) {
             (new NotificationManager())->createTrivialNotification(
                 $user->getId(),
                 PKPNotification::NOTIFICATION_TYPE_SUCCESS,
-                ['contents' => __('common.changesSaved')]
+                ['contents' => $contents]
             );
         }
 
         return parent::execute(...$functionArgs);
+    }
+
+    protected function getRegisteredArticleDoiIds(): array
+    {
+        return DB::table('publications as p')
+            ->join('submissions as s', 's.current_publication_id', '=', 'p.publication_id')
+            ->join('dois as d', 'd.doi_id', '=', 'p.doi_id')
+            ->where('s.context_id', $this->contextId)
+            ->where('p.status', Submission::STATUS_PUBLISHED)
+            ->whereIn('d.status', [Doi::STATUS_SUBMITTED, Doi::STATUS_REGISTERED])
+            ->pluck('d.doi_id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
     }
 }
