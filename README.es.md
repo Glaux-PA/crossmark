@@ -34,9 +34,9 @@ Para actualizar, usa **Actualizar módulo** en la misma lista. Los datos se cons
 ## Ajustes
 En *Módulos genéricos > Crossmark > Ajustes*:
 * **DOI de la política**: obligatorio. Sin él, el plugin no hace nada.
-* **Ubicación del botón**: bajo el título (la que recomienda Crossref), junto al DOI, en la barra lateral o en la columna principal.
+* **Ubicación del botón**: bajo el título (por defecto, la que recomienda Crossref), junto al DOI, en la barra lateral o en la columna principal.
 * **Dominio**: dominio de la web de la revista, p. ej. `revista.ejemplo.es`.
-* **Ruta de la página de política**: si se indica, la lista de actualizaciones se añade al final de esa página.
+* **Ruta de la página de política**: si se indica, la lista de actualizaciones se añade al final de esa página. Puede ser una página personalizada (*Sitio web > Configuración > Navegación*) o de Static Pages.
 * **Volver a depositar**: los DOI ya registrados no llevan los datos de Crossmark hasta que se vuelven a depositar. Hazlo al activar el plugin y siempre que cambies el DOI de la política o el dominio. En OJS 3.4 y 3.5, una casilla los marca como pendientes de actualizar.
 
 ## Uso
