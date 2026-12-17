@@ -13,7 +13,6 @@ use APP\core\Application;
 use APP\facades\Repo;
 use APP\handler\Handler;
 use APP\plugins\generic\crossmark\classes\CrossmarkUpdates;
-use APP\submission\Submission;
 use PKP\core\JSONMessage;
 use PKP\security\authorization\PublicationAccessPolicy;
 use PKP\security\Role;
@@ -45,27 +44,14 @@ class CrossmarkHandler extends Handler
             return new JSONMessage(false);
         }
 
-        $rows = CrossmarkUpdates::normalise((string) $request->getUserVar('crossmarkUpdates'));
-        $errors = CrossmarkUpdates::validate($rows);
-        if ($errors) {
-            $messages = [];
-            foreach ($errors as $i => $keys) {
-                foreach ($keys as $key) {
-                    $messages[] = __($key, ['row' => $i + 1]);
-                }
-            }
+        $raw = (string) $request->getUserVar('crossmarkUpdates');
+        $messages = CrossmarkUpdates::errorMessages($raw);
+        if ($messages) {
             return new JSONMessage(false, $messages);
         }
 
-        $previous = CrossmarkUpdates::normalise($publication->getData('crossmarkUpdates'));
+        $rows = CrossmarkUpdates::normalise($raw);
         Repo::publication()->edit($publication, ['crossmarkUpdates' => $rows ?: null]);
-
-        if ($previous !== $rows
-            && $publication->getData('status') === Submission::STATUS_PUBLISHED
-            && $publication->getData('doiId')
-            && $submission->getData('currentPublicationId') === $publication->getId()) {
-            Repo::doi()->markStale([$publication->getData('doiId')]);
-        }
 
         return new JSONMessage(true);
     }

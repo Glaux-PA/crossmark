@@ -61,6 +61,27 @@ class CrossmarkUpdates
         return $errors;
     }
 
+    public static function errorMessages(mixed $raw): array
+    {
+        if (is_string($raw) && $raw !== '') {
+            $raw = json_decode($raw, true) ?? false;
+        }
+        if ($raw === null || $raw === '') {
+            return [];
+        }
+        if (!is_array($raw) || count(array_filter($raw, 'is_array')) !== count($raw)) {
+            return [__('plugins.generic.crossmark.updates.error.format')];
+        }
+
+        $messages = [];
+        foreach (self::validate(self::normalise($raw)) as $i => $keys) {
+            foreach ($keys as $key) {
+                $messages[] = __($key, ['row' => $i + 1]);
+            }
+        }
+        return $messages;
+    }
+
     public static function depositable(mixed $raw): array
     {
         $rows = self::normalise($raw);
