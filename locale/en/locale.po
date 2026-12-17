@@ -71,6 +71,18 @@ msgstr "Article sidebar"
 msgid "plugins.generic.crossmark.buttonPosition.main"
 msgstr "Article main column"
 
+msgid "plugins.generic.crossmark.redeposit"
+msgstr "Redeposit"
+
+msgid "plugins.generic.crossmark.redeposit.description"
+msgstr "DOIs that are already registered only carry the Crossmark data once they are deposited again. Do it after enabling the plugin and whenever you change the policy DOI or the domain."
+
+msgid "plugins.generic.crossmark.redeposit.markStale"
+msgstr "Mark the registered DOIs of published articles as needing an update. If automatic deposit is enabled, they are deposited again on their own."
+
+msgid "plugins.generic.crossmark.redeposit.marked"
+msgstr "{$count} DOIs were marked as needing an update."
+
 msgid "plugins.generic.crossmark.button.alt"
 msgstr "Check for updates via Crossmark"
 
