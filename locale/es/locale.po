@@ -80,6 +80,9 @@ msgstr "Los DOI ya registrados no llevan los datos de Crossmark hasta que se vue
 msgid "plugins.generic.crossmark.redeposit.markStale"
 msgstr "Marcar los DOI registrados de los artículos publicados como pendientes de actualizar. Si el depósito automático está activo, se vuelven a depositar solos."
 
+msgid "plugins.generic.crossmark.redeposit.noPolicyDoi"
+msgstr "Indica el DOI de la política antes de marcar los DOI para volver a depositarlos."
+
 msgid "plugins.generic.crossmark.redeposit.marked"
 msgstr "Se han marcado {$count} DOI como pendientes de actualizar."
 

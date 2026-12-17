@@ -80,6 +80,9 @@ msgstr "DOIs that are already registered only carry the Crossmark data once they
 msgid "plugins.generic.crossmark.redeposit.markStale"
 msgstr "Mark the registered DOIs of published articles as needing an update. If automatic deposit is enabled, they are deposited again on their own."
 
+msgid "plugins.generic.crossmark.redeposit.noPolicyDoi"
+msgstr "Set the policy DOI before marking the DOIs to be deposited again."
+
 msgid "plugins.generic.crossmark.redeposit.marked"
 msgstr "{$count} DOIs were marked as needing an update."
 
