@@ -137,6 +137,9 @@ msgstr "Row {$row}: enter a valid DOI (e.g. 10.xxxx/yyyy)."
 msgid "plugins.generic.crossmark.updates.error.date"
 msgstr "Row {$row}: enter a valid date (YYYY-MM-DD)."
 
+msgid "plugins.generic.crossmark.updates.error.format"
+msgstr "The updates do not have a valid format."
+
 msgid "plugins.generic.crossmark.updates.type.addendum"
 msgstr "Addendum"
 

@@ -34,6 +34,7 @@ class CrossmarkPlugin extends GenericPlugin {
 
 		HookRegistry::register('articlecrossrefxmlfilter::execute', [$this, 'addCrossmarkXml']);
 		HookRegistry::register('Schema::get::publication', [$this, 'addPublicationProperty']);
+		HookRegistry::register('Publication::validate', [$this, 'validatePublication']);
 
 		if ($this->getEnabled($mainContextId)) {
 			HookRegistry::register('TemplateManager::display', [$this, 'addCrossmarkAssets']);
@@ -114,6 +115,16 @@ class CrossmarkPlugin extends GenericPlugin {
 			'apiSummary' => false,
 			'validation' => ['nullable'],
 		];
+		return false;
+	}
+
+	public function validatePublication($hookName, $params) {
+		$errors =& $params[0];
+		$props  =  $params[2];
+		if (array_key_exists('crossmarkUpdates', $props)) {
+			$messages = CrossmarkUpdates::errorMessages($props['crossmarkUpdates']);
+			if ($messages) $errors['crossmarkUpdates'] = $messages;
+		}
 		return false;
 	}
 

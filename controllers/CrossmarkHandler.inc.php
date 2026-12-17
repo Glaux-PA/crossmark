@@ -34,18 +34,11 @@ class CrossmarkHandler extends Handler {
 			return new JSONMessage(false);
 		}
 
-		$rows = CrossmarkUpdates::normalise((string) $request->getUserVar('crossmarkUpdates'));
-		$errors = CrossmarkUpdates::validate($rows);
-		if ($errors) {
-			$messages = [];
-			foreach ($errors as $i => $keys) {
-				foreach ($keys as $key) {
-					$messages[] = __($key, ['row' => $i + 1]);
-				}
-			}
-			return new JSONMessage(false, $messages);
-		}
+		$raw = (string) $request->getUserVar('crossmarkUpdates');
+		$messages = CrossmarkUpdates::errorMessages($raw);
+		if ($messages) return new JSONMessage(false, $messages);
 
+		$rows = CrossmarkUpdates::normalise($raw);
 		$publication->setData('crossmarkUpdates', $rows ? json_encode($rows, JSON_UNESCAPED_SLASHES) : null);
 		$publicationDao = DAORegistry::getDAO('PublicationDAO');
 		$publicationDao->updateObject($publication);
