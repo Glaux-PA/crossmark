@@ -37,6 +37,7 @@ In *Generic Plugins > Crossmark > Settings*:
 * **Button position**: below the title (recommended by Crossref), next to the DOI, in the sidebar or in the main column.
 * **Domain**: the domain of the journal website, e.g. `journal.example.org`.
 * **Policy page path**: if set, the list of updates is added to the end of that page.
+* **Redeposit**: DOIs that are already registered only carry the Crossmark data once they are deposited again. Do it after enabling the plugin and whenever you change the policy DOI or the domain. On OJS 3.4 and 3.5, a checkbox marks them as needing an update.
 
 ## Usage
 1. Publish the correction, retraction, etc. as a submission of its own: the **notice**.
@@ -45,7 +46,7 @@ In *Generic Plugins > Crossmark > Settings*:
 4. Press **Save**.
 5. Deposit the notice's DOI as usual. The Crossmark button of the affected works will show the update.
 
-The tab is shown to journal managers and to the editors assigned to the submission.
+The tab is shown to journal managers and to the editors assigned to the submission. It also works on notices that are already published; on OJS 3.4 and 3.5, changing their updates marks the DOI as needing an update.
 
 ![Crossmark button in the article page](img/button.png)
 
