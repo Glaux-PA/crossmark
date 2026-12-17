@@ -34,9 +34,9 @@ To upgrade, use **Upgrade Plugin** in the same list. Your data is kept.
 ## Settings
 In *Generic Plugins > Crossmark > Settings*:
 * **Policy DOI**: required. Without it, the plugin does nothing.
-* **Button position**: below the title (recommended by Crossref), next to the DOI, in the sidebar or in the main column.
+* **Button position**: below the title (default, recommended by Crossref), next to the DOI, in the sidebar or in the main column.
 * **Domain**: the domain of the journal website, e.g. `journal.example.org`.
-* **Policy page path**: if set, the list of updates is added to the end of that page.
+* **Policy page path**: if set, the list of updates is added to the end of that page. It can be a custom page (*Website > Setup > Navigation*) or a Static Pages page.
 * **Redeposit**: DOIs that are already registered only carry the Crossmark data once they are deposited again. Do it after enabling the plugin and whenever you change the policy DOI or the domain. On OJS 3.4 and 3.5, a checkbox marks them as needing an update.
 
 ## Usage
