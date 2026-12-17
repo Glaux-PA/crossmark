@@ -23,7 +23,7 @@ class CrossmarkPlugin extends GenericPlugin {
 	const POSITION_SIDEBAR = 'sidebar';
 	const POSITION_MAIN    = 'main';
 	const POSITIONS        = [self::POSITION_TITLE, self::POSITION_DOI, self::POSITION_SIDEBAR, self::POSITION_MAIN];
-	const DEFAULT_POSITION = self::POSITION_DOI;
+	const DEFAULT_POSITION = self::POSITION_TITLE;
 
 	public function register($category, $path, $mainContextId = NULL) {
 		$success = parent::register($category, $path, $mainContextId);
