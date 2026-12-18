@@ -50,7 +50,7 @@ class CrossmarkHandler extends Handler
             return new JSONMessage(false, $messages);
         }
 
-        $rows = CrossmarkUpdates::normalise($raw);
+        $rows = CrossmarkUpdates::unique(CrossmarkUpdates::normalise($raw));
         Repo::publication()->edit($publication, ['crossmarkUpdates' => $rows ?: null]);
 
         return new JSONMessage(true);

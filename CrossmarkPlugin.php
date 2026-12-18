@@ -212,7 +212,7 @@ class CrossmarkPlugin extends GenericPlugin
         if (!array_key_exists('crossmarkUpdates', $props)
             || $newPublication->getData('status') !== Submission::STATUS_PUBLISHED
             || !$newPublication->getData('doiId')
-            || CrossmarkUpdates::normalise($props['crossmarkUpdates']) === CrossmarkUpdates::normalise($publication->getData('crossmarkUpdates'))) {
+            || CrossmarkUpdates::unique(CrossmarkUpdates::normalise($props['crossmarkUpdates'])) === CrossmarkUpdates::unique(CrossmarkUpdates::normalise($publication->getData('crossmarkUpdates')))) {
             return Hook::CONTINUE;
         }
 
