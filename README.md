@@ -52,6 +52,9 @@ The tab is shown to journal managers and to the editors assigned to the submissi
 
 The plugin does not add the button to PDF files. Add it when typesetting, linked to `https://crossmark.crossref.org/dialog/?doi=<DOI>&domain=pdf`.
 
+## Privacy
+The Crossmark button loads its script from Crossref, so readers' browsers connect to Crossref on article pages. The Crossmark tab also checks the DOI with the Crossref API from the editor's browser.
+
 ## Development (OJS 3.5)
 The tab is a Vue component in `resources/js`. To build it:
 
