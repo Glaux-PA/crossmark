@@ -194,7 +194,8 @@ class CrossmarkPlugin extends GenericPlugin
     {
         $errors = &$params[0];
         $props = $params[2];
-        if (array_key_exists('crossmarkUpdates', $props)) {
+        $context = Application::get()->getRequest()->getContext();
+        if ($context && $this->getSetting($context->getId(), 'enabled') && array_key_exists('crossmarkUpdates', $props)) {
             $messages = CrossmarkUpdates::errorMessages($props['crossmarkUpdates']);
             if ($messages) {
                 $errors['crossmarkUpdates'] = $messages;
@@ -216,7 +217,9 @@ class CrossmarkPlugin extends GenericPlugin
         }
 
         $submission = Repo::submission()->get($newPublication->getData('submissionId'));
-        if ($submission?->getData('currentPublicationId') === $newPublication->getId()) {
+        if ($submission
+            && $this->getSetting($submission->getData('contextId'), 'enabled')
+            && $submission->getData('currentPublicationId') === $newPublication->getId()) {
             Repo::doi()->markStale([$newPublication->getData('doiId')]);
         }
         return Hook::CONTINUE;
