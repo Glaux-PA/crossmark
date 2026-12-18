@@ -119,9 +119,10 @@ class CrossmarkPlugin extends GenericPlugin {
 	}
 
 	public function validatePublication($hookName, $params) {
-		$errors =& $params[0];
-		$props  =  $params[2];
-		if (array_key_exists('crossmarkUpdates', $props)) {
+		$errors  =& $params[0];
+		$props   =  $params[2];
+		$context =  Application::get()->getRequest()->getContext();
+		if ($context && $this->getSetting($context->getId(), 'enabled') && array_key_exists('crossmarkUpdates', $props)) {
 			$messages = CrossmarkUpdates::errorMessages($props['crossmarkUpdates']);
 			if ($messages) $errors['crossmarkUpdates'] = $messages;
 		}
