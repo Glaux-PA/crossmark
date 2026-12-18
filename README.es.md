@@ -52,6 +52,9 @@ La pestaña la ven los gestores y los editores asignados al envío. Funciona tam
 
 El plugin no añade el botón a los PDF. Inclúyelo al maquetarlos, enlazado a `https://crossmark.crossref.org/dialog/?doi=<DOI>&domain=pdf`.
 
+## Privacidad
+El botón Crossmark carga su script desde Crossref, así que el navegador de los lectores se conecta a Crossref en la página del artículo. La pestaña Crossmark también consulta el DOI en la API de Crossref desde el navegador del editor.
+
 ## Desarrollo (OJS 3.5)
 La pestaña es un componente Vue en `resources/js`. Para compilarlo:
 
