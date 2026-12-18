@@ -44,6 +44,15 @@ class CrossmarkUpdates
         return $result;
     }
 
+    public static function unique(array $rows): array
+    {
+        $result = [];
+        foreach ($rows as $row) {
+            $result[$row['type'] . '|' . strtolower($row['doi']) . '|' . $row['date']] ??= $row;
+        }
+        return array_values($result);
+    }
+
     public static function validate(array $rows): array
     {
         $errors = [];
@@ -86,7 +95,7 @@ class CrossmarkUpdates
     {
         $rows = self::normalise($raw);
         $errors = self::validate($rows);
-        return array_values(array_filter(
+        return self::unique(array_filter(
             $rows,
             fn ($i) => !isset($errors[$i]),
             ARRAY_FILTER_USE_KEY

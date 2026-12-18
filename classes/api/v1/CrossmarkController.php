@@ -99,7 +99,7 @@ class CrossmarkController extends PKPBaseController
             return response()->json(['updates' => $messages], Response::HTTP_BAD_REQUEST);
         }
 
-        Repo::publication()->edit($publication, ['crossmarkUpdates' => $rows ?: null]);
+        Repo::publication()->edit($publication, ['crossmarkUpdates' => CrossmarkUpdates::unique($rows) ?: null]);
         $publication = Repo::publication()->get($publication->getId());
 
         return response()->json($this->summarise($submission, $publication), Response::HTTP_OK);
