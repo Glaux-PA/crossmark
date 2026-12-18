@@ -38,7 +38,7 @@ class CrossmarkHandler extends Handler {
 		$messages = CrossmarkUpdates::errorMessages($raw);
 		if ($messages) return new JSONMessage(false, $messages);
 
-		$rows = CrossmarkUpdates::normalise($raw);
+		$rows = CrossmarkUpdates::unique(CrossmarkUpdates::normalise($raw));
 		$publication->setData('crossmarkUpdates', $rows ? json_encode($rows, JSON_UNESCAPED_SLASHES) : null);
 		$publicationDao = DAORegistry::getDAO('PublicationDAO');
 		$publicationDao->updateObject($publication);

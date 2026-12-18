@@ -35,6 +35,15 @@ class CrossmarkUpdates {
 		return $result;
 	}
 
+	public static function unique($rows) {
+		$result = [];
+		foreach ($rows as $row) {
+			$key = $row['type'] . '|' . strtolower($row['doi']) . '|' . $row['date'];
+			if (!isset($result[$key])) $result[$key] = $row;
+		}
+		return array_values($result);
+	}
+
 	public static function validate($rows) {
 		$errors = [];
 		foreach (array_values($rows) as $i => $row) {
@@ -76,7 +85,7 @@ class CrossmarkUpdates {
 		foreach ($rows as $i => $row) {
 			if (!isset($errors[$i])) $result[] = $row;
 		}
-		return $result;
+		return self::unique($result);
 	}
 
 	public static function cleanDoi($doi) {
